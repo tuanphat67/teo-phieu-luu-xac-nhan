@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tèo Phiêu Lưu – Xác nhận tài khoản</title>
+<style>
+  :root { --bg:#fef4db; --ink:#3b2a1a; --soft:#7a6450; --ok:#27ae60; --bad:#e17055; --card:#fffaf0; --line:#e7d3ad; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--ink); padding:16px;
+         font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .card { max-width:480px; width:100%; background:var(--card); border:3px solid var(--line);
+          border-radius:28px; padding:32px 24px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  h1 { font-size:26px; margin:16px 0 8px; }
+  p { font-size:18px; line-height:1.5; color:var(--soft); margin:8px 0; }
+  .badge { display:inline-block; margin-top:16px; padding:12px 20px; border-radius:18px;
+           color:#fff; font-weight:700; font-size:18px; background:var(--ok); }
+  .err .badge { background:var(--bad); }
+  .brand { margin-top:24px; font-size:14px; color:var(--soft); }
+  svg { width:120px; height:150px; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <svg viewBox="0 0 150 190" aria-hidden="true">
+    <ellipse cx="75" cy="184" rx="40" ry="6" fill="rgba(0,0,0,.12)"/>
+    <rect x="55" y="140" width="14" height="40" fill="#f6c99a"/><rect x="81" y="140" width="14" height="40" fill="#f6c99a"/>
+    <rect x="47" y="122" width="56" height="26" fill="#2f6fd0"/>
+    <path d="M45 124 L105 124 L101 78 L49 78 Z" fill="#fff" stroke="#d9d2c5" stroke-width="2"/>
+    <path d="M53 76 L97 76 L75 94 Z" fill="#e53935"/>
+    <line x1="49" y1="82" x2="22" y2="52" stroke="#f1ede4" stroke-width="12" stroke-linecap="round"/>
+    <line x1="101" y1="82" x2="128" y2="52" stroke="#f1ede4" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="22" cy="50" r="8" fill="#f6c99a"/><circle cx="128" cy="50" r="8" fill="#f6c99a"/>
+    <circle cx="75" cy="50" r="34" fill="#f6c99a"/>
+    <path d="M42 40 Q75 10 108 40 L108 30 Q75 4 42 30 Z" fill="#2d1e14"/>
+    <circle cx="63" cy="54" r="5" fill="#2d1e14"/><circle cx="87" cy="54" r="5" fill="#2d1e14"/>
+    <path d="M65 66 Q75 75 85 66" stroke="#8d3b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M24 30 L77 -6 L128 30 Z" fill="#f2d27a" stroke="#c9a24a" stroke-width="2"/>
+  </svg>
+  <h1 id="title">Tài khoản đã được xác nhận!</h1>
+  <p id="msg">Bố mẹ hãy quay lại ứng dụng <b>Tèo Phiêu Lưu</b>, vào <b>Phụ huynh</b> và đăng nhập bằng email vừa đăng ký.</p>
+  <div class="badge" id="badge">Xác nhận thành công</div>
+  <p class="brand">Tèo Phiêu Lưu – Học toán bằng cả thế giới quanh con.<br>Có thể đóng trang này.</p>
+</main>
+<script>
+  (function () {
+    var raw = (location.hash || "").replace(/^#/, "") + "&" + (location.search || "").replace(/^\?/, "");
+    var params = new URLSearchParams(raw);
+    var err = params.get("error_description") || params.get("error");
+    // Xóa mã phiên đăng nhập khỏi thanh địa chỉ để không lộ khi chụp màn hình hay chia sẻ link.
+    if (location.hash || location.search) {
+      history.replaceState(null, "", location.pathname);
+    }
+    if (err) {
+      document.getElementById("card").className = "card err";
+      document.getElementById("title").textContent = "Chưa xác nhận được tài khoản";
+      var expired = /expired|invalid/i.test(err);
+      document.getElementById("msg").textContent = expired
+        ? "Liên kết xác nhận đã hết hạn hoặc đã được dùng. Bố mẹ hãy thử đăng nhập trong ứng dụng; nếu chưa được, hãy bấm \"Tạo tài khoản\" lần nữa để nhận email mới."
+        : "Có lỗi khi xác nhận: " + err + ". Bố mẹ hãy thử lại trong ứng dụng.";
+      document.getElementById("badge").textContent = "Chưa thành công";
+    }
+  })();
+</script>
+</body>
+</html>
